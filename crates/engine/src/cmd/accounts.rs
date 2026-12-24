@@ -310,7 +310,14 @@ pub(super) fn add_account(s: &mut Session, v: &Value) -> CmdResult {
         return add_calendar_only(s, v, server);
     }
     let NewAccount { config, password, smtp_password, pst } = new_account(s, v)?;
+    let dav_creds =
+        p::str(v, "davUsername").map(str::trim).filter(|u| !u.is_empty()).map(|u| (u.to_string(), p::str(v, "davPassword").map(str::to_string)));
+    let dav_cal = config.dav.as_ref().map(|d| d.caldav.clone()).unwrap_or_default();
+    let dav_card = config.dav.as_ref().map(|d| d.carddav.clone()).unwrap_or_default();
     let id = s.add_account(config, password)?;
+    if let Some((du, dp)) = dav_creds {
+        let _ = s.set_dav(&id, &dav_cal, &dav_card, Some(&du), dp.as_deref());
+    }
     if let Some(pw) = smtp_password {
         s.keep_smtp_password(&id, pw);
     }

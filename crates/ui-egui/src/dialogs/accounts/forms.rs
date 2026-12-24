@@ -57,8 +57,18 @@ pub struct AccountForm {
     /// Nextcloud All-in-One: skip calendar/tasks or contacts when unchecked.
     pub nc_skip_calendar: bool,
     pub nc_skip_contacts: bool,
+    /// Nextcloud All-in-One: separate IMAP/SMTP username & password from Nextcloud.
+    pub nc_separate_mail_creds: bool,
+    pub nc_mail_username: String,
+    pub nc_mail_password: String,
     /// Google Calendar & Contacts only (no Gmail scope).
     pub google_pim_only: bool,
+    /// Google service toggles (Mail defaults off for PIM-only; Calendar & Contacts default on).
+    pub google_mail: bool,
+    pub google_skip_calendar: bool,
+    pub google_skip_contacts: bool,
+    /// Whether the Advanced Google Client ID section is expanded when a built-in ID exists.
+    pub google_client_id_open: bool,
     /// Optional user-supplied Google OAuth client id for PIM-only accounts.
     pub google_client_id: String,
     /// The calendar and contacts servers the provider's settings named (issue #176), sent with
