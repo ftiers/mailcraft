@@ -273,3 +273,25 @@ fn its_address_may_be_a_mail_accounts_too() {
     let taken = s.run("account.update", &json!({"account": other, "email": "ZOE@example.org"}));
     assert!(taken.is_err_and(|e| e.to_string().contains("already added")));
 }
+
+#[test]
+fn google_pim_only_account_uses_calendar_and_contacts_without_gmail() {
+    let mut s = Session::open(Some(temp("google-pim-only")), mailcraft_model::dates::Clock::new(NOW, 0));
+    let added = s
+        .run(
+            "account.add",
+            &json!({"email": "ada@gmail.com", "name": "Ada", "oauth": "google", "googlePimOnly": true, "clientId": "custom-client-123"}),
+        )
+        .unwrap();
+    let id = added["account"].as_str().unwrap().to_string();
+    let c = s.account(&id).unwrap().config.clone();
+    assert!(c.is_calendar_only(), "Google PIM-only account must be calendar-only");
+    assert_eq!(c.oauth.as_deref(), Some("google"));
+    assert_eq!(c.oauth_client_id.as_deref(), Some("custom-client-123"));
+    assert_eq!(c.imap.host, "");
+    assert_eq!(c.smtp.host, "");
+    let dav = c.dav.unwrap();
+    assert_eq!(dav.caldav, mailcraft_model::GOOGLE_CALENDAR_API);
+    assert_eq!(dav.carddav, mailcraft_model::GOOGLE_PEOPLE_API);
+    assert_eq!(s.module, crate::Module::Calendar);
+}

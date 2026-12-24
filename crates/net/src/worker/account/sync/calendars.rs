@@ -206,6 +206,16 @@ impl Worker {
     /// or an OAuth Bearer token (Google).
     fn dav_pass(&mut self) -> Result<()> {
         let pim = self.pim_taken_in();
+        // Google Calendar & Contacts-only (PIM-only) accounts sync over Google Calendar v3 and
+        // People API v1 with the Calendar/Contacts OAuth token (never Gmail).
+        if self.acc.oauth.as_deref() == Some("google") && self.acc.is_calendar_only() {
+            let token = self.secret()?;
+            let client = crate::google_pim::GooglePimClient::new(&token)?;
+            let mut sync = crate::google_pim::sync(&client, &pim, now())?;
+            self.stamp(&mut sync, &pim);
+            self.sink.emit(Event::DavSynced { account: self.id(), sync: Box::new(sync) });
+            return Ok(());
+        }
         let dav = self.dav_client()?;
         let host = self.acc.pop.as_ref().map_or(self.acc.imap.host.as_str(), |p| p.host.as_str());
         let (caldav, carddav) = self.dav_addresses();

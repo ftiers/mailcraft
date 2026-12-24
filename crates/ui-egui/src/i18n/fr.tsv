@@ -3110,3 +3110,16 @@ count	occurrences	occurrences
 	A feed you no longer follow	Un flux que vous ne suivez plus
 	An address made for you alone, as a paid podcast's, is in it too.	Une adresse créée pour vous seul, comme celle d’un podcast payant, y figure aussi.
 	Its sign-in from the browser goes to {server}	Sa connexion faite dans le navigateur part vers {server}
+Nextcloud / CalDAV & CardDAV	Nextcloud / CalDAV et CardDAV
+Google (Calendar & Contacts only)	Google (Calendrier et Contacts uniquement)
+For a CalDAV and CardDAV server such as Nextcloud, Baïkal, SOGo or Radicale. Your password is kept in this computer's keychain and sent only to that server.	Pour un serveur CalDAV et CardDAV tel que Nextcloud, Baïkal, SOGo ou Radicale. Votre mot de passe est conservé dans le trousseau de cet ordinateur et envoyé uniquement à ce serveur.
+Mail (IMAP/SMTP)	E-mail (IMAP/SMTP)
+Calendar & tasks	Calendrier et tâches
+Contacts	Contacts
+IMAP server	Serveur IMAP
+SMTP server	Serveur SMTP
+Connect Google Calendar and Google Contacts only. MailCraft will not request Gmail permissions or create a Gmail inbox.	Connectez uniquement Google Agenda et Google Contacts. MailCraft ne demandera pas d'accès à Gmail et ne créera pas de boîte de réception Gmail.
+you@gmail.com	vous@gmail.com
+Shown on your calendar	Affiché sur votre calendrier
+Google Client ID (optional)	ID client Google (facultatif)
+Leave empty to use built-in client ID	Laisser vide pour utiliser l'ID client intégré

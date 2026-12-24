@@ -52,6 +52,15 @@ pub struct AccountForm {
     /// chosen before.
     pub calendar_only: bool,
     pub dav_url: String,
+    /// Nextcloud All-in-One: include IMAP/SMTP mail alongside CalDAV/CardDAV.
+    pub nc_mail: bool,
+    /// Nextcloud All-in-One: skip calendar/tasks or contacts when unchecked.
+    pub nc_skip_calendar: bool,
+    pub nc_skip_contacts: bool,
+    /// Google Calendar & Contacts only (no Gmail scope).
+    pub google_pim_only: bool,
+    /// Optional user-supplied Google OAuth client id for PIM-only accounts.
+    pub google_client_id: String,
     /// The calendar and contacts servers the provider's settings named (issue #176), sent with
     /// an IMAP or POP account.
     pub found_caldav: String,
